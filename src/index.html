@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scorpio Rush</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+
+<div id="hud" class="hidden">
+  <div id="hudTL">
+    <div id="posBox"></div>
+    <div id="lapBox"></div>
+    <div id="timeBox"></div>
+    <div id="bestBox"></div>
+    <div id="infoBox"></div>
+  </div>
+  <div id="board"></div>
+  <div id="turnWarn"><div class="chev"></div><div class="txt"></div></div>
+  <div id="center"></div>
+  <div id="drift"></div>
+  <canvas id="minimap" width="400" height="400"></canvas>
+  <canvas id="speedo" width="540" height="540"></canvas>
+  <div id="hint">↑ Accelerate · ↓ Brake/Reverse · ← → Steer · SPACE Handbrake · R Reset · C Camera · M Sound · ESC Pause</div>
+</div>
+
+<div id="menu" class="screen">
+  <div class="panel">
+    <div class="title">SCORPIO RUSH</div>
+    <div class="subtitle">MORNING CIRCUIT · INDIA</div>
+    <div class="label">PICK YOUR COLOUR</div>
+    <div class="swatches" id="swatches"></div>
+    <div id="colorName"></div>
+    <div class="modes">
+      <button class="btn" id="btnFree">FREE ROAM<small>Drive anywhere, no rules</small></button>
+      <button class="btn primary" id="btnRace">RACE<small>3 laps · 5 rivals</small></button>
+    </div>
+    <div class="keys">
+      <span><b>↑ / ↓</b>Gas / Brake</span><span><b>← / →</b>Steer</span>
+      <span><b>SPACE</b>Handbrake drift</span><span><b>R</b>Reset to road</span>
+      <span><b>C</b>Change camera</span><span><b>ESC</b>Pause</span>
+    </div>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="panel col">
+    <div class="title" style="font-size:48px">PAUSED</div>
+    <button class="btn primary" id="btnResume">RESUME</button>
+    <button class="btn" id="btnRestart">RESTART</button>
+    <button class="btn" id="btnMenu">MAIN MENU</button>
+  </div>
+</div>
+
+<div id="results" class="screen hidden">
+  <div class="panel">
+    <div class="title" style="font-size:48px" id="resTitle">FINISHED</div>
+    <table class="res" id="resTable"></table>
+    <div class="modes">
+      <button class="btn primary" id="btnAgain">RACE AGAIN</button>
+      <button class="btn" id="btnResMenu">MAIN MENU</button>
+    </div>
+  </div>
+</div>
+
+<!--SCRIPTS-->
+<script type="module">
+  import * as THREE from '../lib/three.module.min.js';
+  window.THREE = THREE;
+  const s = document.createElement('script'); s.src = 'game.js'; document.body.appendChild(s);
+</script>
+<!--/SCRIPTS-->
+</body>
+</html>
